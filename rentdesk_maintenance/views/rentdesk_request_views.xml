@@ -125,6 +125,12 @@
         </field>
     </record>
 
+    <record id="rentdesk_pro_action" model="ir.actions.act_url">
+        <field name="name">RentDesk Pro</field>
+        <field name="url">https://apps.odoo.com/apps/modules/17.0/rentdesk_maintenance_pro</field>
+        <field name="target">new</field>
+    </record>
+
     <record id="rentdesk_hosted_action" model="ir.actions.act_url">
         <field name="name">Hosted work orders</field>
         <field name="url">https://qordjr2037-ctrl.github.io/industry-ops-desk/?src=odoo#n120</field>
