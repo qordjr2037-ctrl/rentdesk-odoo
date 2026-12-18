@@ -1,6 +1,6 @@
 {
-    "name": "RentDesk Maintenance Requests",
-    "summary": "Tenant maintenance request form, urgency flags, vendor work orders and cost tracking for landlords and property managers",
+    "name": "Property Maintenance: Tenant Maintenance Requests & Work Orders (RentDesk)",
+    "summary": "Tenant portal maintenance request form for rental property managers and landlords: urgency triage, vendor work order and cost tracking",
     "version": "18.0.1.0.0",
     "category": "Real Estate",
     "author": "RentDesk",
