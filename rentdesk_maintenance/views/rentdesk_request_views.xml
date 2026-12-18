@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rentdesk_request_view_list" model="ir.ui.view">
+        <field name="name">rentdesk.request.list</field>
+        <field name="model">rentdesk.request</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="urgency == 'emergency'" decoration-warning="urgency == 'high'" decoration-muted="state in ('done', 'cancelled')">
+                <field name="name"/>
+                <field name="create_date" string="Received"/>
+                <field name="property_id"/>
+                <field name="unit_id"/>
+                <field name="unit_label" optional="hide"/>
+                <field name="category"/>
+                <field name="urgency" widget="badge" decoration-danger="urgency == 'emergency'" decoration-warning="urgency == 'high'"/>
+                <field name="urgency_match" optional="show"/>
+                <field name="vendor_id"/>
+                <field name="scheduled_date"/>
+                <field name="state" widget="badge"/>
+                <field name="total_cost" sum="Total" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rentdesk_request_view_kanban" model="ir.ui.view">
+        <field name="name">rentdesk.request.kanban</field>
+        <field name="model">rentdesk.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="property_id"/>
+                        <field name="unit_label"/>
+                        <field name="category"/>
+                        <field name="urgency" widget="badge" decoration-danger="urgency == 'emergency'" decoration-warning="urgency == 'high'"/>
+                        <field name="vendor_id"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="rentdesk_request_view_form" model="ir.ui.view">
+        <field name="name">rentdesk.request.form</field>
+        <field name="model">rentdesk.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_schedule" type="object" string="Schedule" class="btn-primary" invisible="state != 'new'"/>
+                    <button name="action_start" type="object" string="Start" invisible="state not in ('new', 'scheduled', 'waiting')"/>
+                    <button name="action_done" type="object" string="Mark done" class="btn-primary" invisible="state in ('done', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,scheduled,in_progress,done" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Where">
+                            <field name="property_id"/>
+                            <field name="unit_id"/>
+                            <field name="unit_label"/>
+                            <field name="permission_to_enter"/>
+                            <field name="pets"/>
+                        </group>
+                        <group string="Who">
+                            <field name="tenant_name"/>
+                            <field name="tenant_email" widget="email"/>
+                            <field name="tenant_phone" widget="phone"/>
+                            <field name="source"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Issue">
+                            <field name="category"/>
+                            <field name="urgency"/>
+                            <field name="urgency_match"/>
+                        </group>
+                        <group string="Work order">
+                            <field name="vendor_id"/>
+                            <field name="scheduled_date"/>
+                            <field name="completed_date"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What is wrong, where, since when"/>
+                    <group string="Cost">
+                        <field name="labor_cost"/>
+                        <field name="material_cost"/>
+                        <field name="total_cost"/>
+                        <field name="bill_to_owner"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="rentdesk_request_view_search" model="ir.ui.view">
+        <field name="name">rentdesk.request.search</field>
+        <field name="model">rentdesk.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="vendor_id"/>
+                <field name="tenant_name"/>
+                <filter name="open" string="Open" domain="[('state', 'not in', ('done', 'cancelled'))]"/>
+                <filter name="emergency" string="Emergency" domain="[('urgency', '=', 'emergency')]"/>
+                <filter name="high" string="High" domain="[('urgency', '=', 'high')]"/>
+                <filter name="unassigned" string="No vendor" domain="[('vendor_id', '=', False)]"/>
+                <group>
+                    <filter name="group_property" string="Property" context="{'group_by': 'property_id'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rentdesk_request_action" model="ir.actions.act_window">
+        <field name="name">Maintenance Requests</field>
+        <field name="res_model">rentdesk.request</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No maintenance requests yet</p>
+            <p>Share /rentdesk/request with tenants, or create a request here.</p>
+        </field>
+    </record>
+
+    <record id="rentdesk_hosted_action" model="ir.actions.act_url">
+        <field name="name">Hosted work orders</field>
+        <field name="url">https://qordjr2037-ctrl.github.io/industry-ops-desk/?src=odoo#n120</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

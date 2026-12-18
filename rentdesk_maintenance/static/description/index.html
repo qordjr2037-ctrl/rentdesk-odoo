@@ -1,0 +1,33 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Tenant maintenance requests and work orders inside Odoo</h2>
+        <h3 class="oe_slogan">For landlords and property managers running a few units to a few hundred</h3>
+        <p>Tenants send a request from a public page. Each request gets a reference, an urgency flag, a property and unit, and lands in a work order board where you assign a vendor, schedule the visit, track cost and keep the whole conversation in the chatter.</p>
+    </div>
+</section>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3>What it does</h3>
+        <ul>
+            <li><b>Tenant request page</b> at <code>/rentdesk/request</code>: name, property, unit, contact, category, description, permission to enter, pets. Honeypot and CSRF protected.</li>
+            <li><b>Urgency flags</b>: words like gas, flooding, sparks or no heat mark a request Emergency; leaks, no hot water or a broken lock mark it High. Both word lists are System Parameters (<code>rentdesk.emergency_words</code>, <code>rentdesk.high_words</code>).</li>
+            <li><b>Email alerts</b> with [EMERGENCY], [HIGH] or [NORMAL] in the subject to <code>rentdesk.notify_email</code> (or the company email), plus a confirmation with the reference to the tenant.</li>
+            <li><b>Work order board</b>: New, Scheduled, In progress, Waiting parts, Done. Vendor, scheduled date, completion date set automatically.</li>
+            <li><b>Cost tracking</b>: labor and material per request, totals per list, a flag for costs billed to the owner.</li>
+            <li><b>Properties and units</b> with current tenant and an open request counter.</li>
+        </ul>
+    </div>
+</section>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3>Setup</h3>
+        <ol>
+            <li>Install the app and open Maintenance Desk.</li>
+            <li>Add your properties and units.</li>
+            <li>Set the System Parameter <code>rentdesk.notify_email</code> to the inbox that should get alerts.</li>
+            <li>Link <code>/rentdesk/request</code> from your website, lease packet or tenant emails.</li>
+        </ol>
+        <p>Depends only on Discuss (mail). No external calls. LGPL-3.</p>
+        <p>Optional: a hosted service from the same author turns a pasted request list into vendor work orders and tenant replies. The first batch is free: <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/?src=odoo#n120">RentDesk hosted work orders</a>.</p>
+    </div>
+</section>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="rentdesk_menu_root" name="Maintenance Desk" web_icon="rentdesk_maintenance,static/description/icon.png" sequence="60"/>
+    <menuitem id="rentdesk_menu_requests" name="Requests" parent="rentdesk_menu_root" action="rentdesk_request_action" sequence="10"/>
+    <menuitem id="rentdesk_menu_properties" name="Properties" parent="rentdesk_menu_root" action="rentdesk_property_action" sequence="20"/>
+    <menuitem id="rentdesk_menu_hosted" name="Hosted work orders" parent="rentdesk_menu_root" action="rentdesk_hosted_action" sequence="90"/>
+</odoo>

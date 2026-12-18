@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rentdesk_property_view_list" model="ir.ui.view">
+        <field name="name">rentdesk.property.list</field>
+        <field name="model">rentdesk.property</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="city"/>
+                <field name="owner_id"/>
+                <field name="manager_id"/>
+                <field name="open_request_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rentdesk_property_view_form" model="ir.ui.view">
+        <field name="name">rentdesk.property.form</field>
+        <field name="model">rentdesk.property</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_requests" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="open_request_count" widget="statinfo" string="Open requests"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Maple Court"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="street"/>
+                            <field name="city"/>
+                        </group>
+                        <group>
+                            <field name="owner_id"/>
+                            <field name="manager_id"/>
+                            <field name="public_form"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Units" name="units">
+                            <field name="unit_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="tenant_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rentdesk_property_action" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">rentdesk.property</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="request_page" name="RentDesk page">
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>Maintenance request</title>
+                <style>
+                    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#1f2933}
+                    label{display:block;margin:12px 0 4px;font-weight:600}
+                    input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:8px;border:1px solid #c5ccd3;border-radius:6px;box-sizing:border-box}
+                    textarea{min-height:120px}
+                    .note{background:#fff4e5;border:1px solid #f5c57a;padding:10px;border-radius:6px}
+                    .hp{position:absolute;left:-9999px}
+                    button{margin-top:16px;padding:10px 18px;background:#1f6feb;color:#fff;border:0;border-radius:6px;font-size:16px}
+                    .row label{display:inline;font-weight:400}
+                </style>
+            </head>
+            <body>
+                <t t-out="0"/>
+            </body>
+        </html>
+    </template>
+
+    <template id="request_form" name="RentDesk request form">
+        <t t-call="rentdesk_maintenance.request_page">
+            <h1>Maintenance request</h1>
+            <p t-if="emergency_note" class="note" t-esc="emergency_note"/>
+            <form method="post" action="/rentdesk/request">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off"/>
+                <label for="rd_name">Your name</label>
+                <input id="rd_name" type="text" name="name" required="required"/>
+                <label for="rd_property" t-if="properties">Property</label>
+                <select id="rd_property" name="property_id" t-if="properties">
+                    <option value="">Choose</option>
+                    <t t-foreach="properties" t-as="p"><option t-att-value="p.id" t-esc="p.name"/></t>
+                </select>
+                <label for="rd_unit">Unit</label>
+                <input id="rd_unit" type="text" name="unit"/>
+                <label for="rd_email">Email</label>
+                <input id="rd_email" type="email" name="email"/>
+                <label for="rd_phone">Phone</label>
+                <input id="rd_phone" type="tel" name="phone"/>
+                <label for="rd_category">Category</label>
+                <select id="rd_category" name="category">
+                    <t t-foreach="categories" t-as="c"><option t-att-value="c[0]" t-esc="c[1]"/></t>
+                </select>
+                <label for="rd_desc">What is wrong?</label>
+                <textarea id="rd_desc" name="description" required="required"/>
+                <div class="row"><input id="rd_enter" type="checkbox" name="permission_to_enter" value="1"/> <label for="rd_enter">Staff may enter if I am not home</label></div>
+                <div class="row"><input id="rd_pets" type="checkbox" name="pets" value="1"/> <label for="rd_pets">There are pets in the unit</label></div>
+                <button type="submit">Send request</button>
+            </form>
+        </t>
+    </template>
+
+    <template id="request_thanks" name="RentDesk request received">
+        <t t-call="rentdesk_maintenance.request_page">
+            <h1>Request received</h1>
+            <p>Your reference is <strong t-esc="rec.name"/>. Keep it for follow-up.</p>
+        </t>
+    </template>
+</odoo>
