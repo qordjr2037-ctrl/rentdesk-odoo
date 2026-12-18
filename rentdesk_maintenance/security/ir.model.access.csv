@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_rentdesk_property_user,rentdesk.property user,model_rentdesk_property,base.group_user,1,1,1,1
-access_rentdesk_unit_user,rentdesk.unit user,model_rentdesk_unit,base.group_user,1,1,1,1
-access_rentdesk_request_user,rentdesk.request user,model_rentdesk_request,base.group_user,1,1,1,1

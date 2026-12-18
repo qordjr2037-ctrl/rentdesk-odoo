@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_rentdesk_property_user,rentdesk.property user,rentdesk.property,base.group_user,crud,
+access_rentdesk_unit_user,rentdesk.unit user,rentdesk.unit,base.group_user,crud,
+access_rentdesk_request_user,rentdesk.request user,rentdesk.request,base.group_user,crud,
