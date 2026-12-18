@@ -28,7 +28,7 @@ class RentdeskProperty(models.Model):
             "type": "ir.actions.act_window",
             "name": self.name,
             "res_model": "rentdesk.request",
-            "view_mode": "list,form",
+            "view_mode": "tree,form",
             "domain": [("property_id", "=", self.id)],
             "context": {"default_property_id": self.id},
         }

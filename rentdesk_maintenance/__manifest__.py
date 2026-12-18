@@ -1,7 +1,7 @@
 {
     "name": "Property Maintenance: Tenant Maintenance Requests & Work Orders (RentDesk)",
     "summary": "Tenant portal maintenance request form for rental property managers and landlords: urgency triage, vendor work order and cost tracking",
-    "version": "18.0.1.0.0",
+    "version": "17.0.1.0.0",
     "category": "Real Estate",
     "author": "RentDesk",
     "website": "https://qordjr2037-ctrl.github.io/industry-ops-desk/?src=odoo#n120",

@@ -4,13 +4,13 @@
         <field name="name">rentdesk.property.list</field>
         <field name="model">rentdesk.property</field>
         <field name="arch" type="xml">
-            <list>
+            <tree>
                 <field name="name"/>
                 <field name="city"/>
                 <field name="owner_id"/>
                 <field name="manager_id"/>
                 <field name="open_request_count"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -40,10 +40,10 @@
                     <notebook>
                         <page string="Units" name="units">
                             <field name="unit_ids">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="name"/>
                                     <field name="tenant_id"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                     </notebook>
@@ -55,6 +55,6 @@
     <record id="rentdesk_property_action" model="ir.actions.act_window">
         <field name="name">Properties</field>
         <field name="res_model">rentdesk.property</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>
