@@ -1,6 +1,8 @@
 from odoo import http
 from odoo.http import request
 
+from ..models.rentdesk_request import rentdesk_param
+
 CATEGORIES = [
     ("plumbing", "Plumbing"),
     ("electrical", "Electrical"),
@@ -19,7 +21,7 @@ class RentdeskForm(http.Controller):
 
     @http.route("/rentdesk/request", type="http", auth="public", methods=["GET"], sitemap=False)
     def request_form(self, **kw):
-        note = request.env["ir.config_parameter"].sudo().get_param("rentdesk.emergency_note") or ""
+        note = rentdesk_param(request.env, "rentdesk.emergency_note")
         return request.render("rentdesk_maintenance.request_form", {
             "properties": self._properties(),
             "categories": CATEGORIES,

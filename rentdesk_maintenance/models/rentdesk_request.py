@@ -3,6 +3,12 @@ import re
 from odoo import api, fields, models
 
 DEFAULT_EMERGENCY = "gas,smell gas,flood,flooding,sparks,smoke,fire,no heat,sewage,burst,carbon monoxide,no power"
+def rentdesk_param(env, key, default=""):
+    icp = env["ir.config_parameter"].sudo()
+    getter = getattr(icp, "get_param", None) or icp.get_str
+    return getter(key) or default
+
+
 DEFAULT_HIGH = "leak,leaking,no hot water,broken lock,lock,locked out,no water,toilet,ac not,not cooling,mold,window broken"
 
 
@@ -69,7 +75,7 @@ class RentdeskRequest(models.Model):
 
     @api.model
     def _word_list(self, key, default):
-        raw = self.env["ir.config_parameter"].sudo().get_param(key, default) or ""
+        raw = rentdesk_param(self.env, key, default)
         return [w.strip().lower() for w in raw.split(",") if w.strip()]
 
     @api.depends("description", "category")
@@ -125,7 +131,7 @@ class RentdeskRequest(models.Model):
 
     def _rentdesk_notify(self):
         mail = self.env["mail.mail"].sudo()
-        manager_email = self.env["ir.config_parameter"].sudo().get_param("rentdesk.notify_email") or self.env.company.email
+        manager_email = rentdesk_param(self.env, "rentdesk.notify_email") or self.env.company.email
         for rec in self:
             tag = (rec.urgency or "normal").upper()
             place = rec.unit_id.display_name or ("%s %s" % (rec.property_id.name or "", rec.unit_label or "")).strip()
@@ -144,7 +150,7 @@ class RentdeskRequest(models.Model):
                     "auto_delete": True,
                 })
             if rec.tenant_email:
-                note = self.env["ir.config_parameter"].sudo().get_param("rentdesk.emergency_note") or ""
+                note = rentdesk_param(self.env, "rentdesk.emergency_note")
                 mail.create({
                     "subject": "Maintenance request %s received" % rec.name,
                     "email_to": rec.tenant_email,
