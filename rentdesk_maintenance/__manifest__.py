@@ -1,7 +1,7 @@
 {
     "name": "RentDesk Maintenance Requests",
     "summary": "Tenant maintenance request form, urgency flags, vendor work orders and cost tracking for landlords and property managers",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Real Estate",
     "author": "RentDesk",
     "website": "https://qordjr2037-ctrl.github.io/industry-ops-desk/?src=odoo#n120",
